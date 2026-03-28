@@ -1,0 +1,46 @@
+-- HealthDatabase.sq
+-- SQLDelight schema for Zuari Health patient cache
+
+CREATE TABLE IF NOT EXISTS CachedPatient (
+    id                TEXT    NOT NULL PRIMARY KEY,
+    firstName         TEXT    NOT NULL,
+    lastName          TEXT    NOT NULL,
+    dateOfBirth       TEXT,
+    gender            TEXT,
+    bloodGroup        TEXT,
+    ethnicity         TEXT,
+    smokingStatus     TEXT,
+    alcoholUse        TEXT,
+    otherHistoryNotes TEXT,
+    createdAt         INTEGER NOT NULL,
+    updatedAt         INTEGER NOT NULL
+);
+
+selectAll:
+SELECT * FROM CachedPatient ORDER BY lastName ASC, firstName ASC;
+
+selectById:
+SELECT * FROM CachedPatient WHERE id = :id;
+
+insert:
+INSERT OR REPLACE INTO CachedPatient(
+    id, firstName, lastName, dateOfBirth, gender, bloodGroup,
+    ethnicity, smokingStatus, alcoholUse, otherHistoryNotes, createdAt, updatedAt
+) VALUES (
+    :id, :firstName, :lastName, :dateOfBirth, :gender, :bloodGroup,
+    :ethnicity, :smokingStatus, :alcoholUse, :otherHistoryNotes, :createdAt, :updatedAt
+);
+
+deleteById:
+DELETE FROM CachedPatient WHERE id = :id;
+
+deleteAll:
+DELETE FROM CachedPatient;
+
+count:
+SELECT COUNT(*) FROM CachedPatient;
+
+searchByName:
+SELECT * FROM CachedPatient
+WHERE firstName LIKE :query OR lastName LIKE :query
+ORDER BY lastName ASC, firstName ASC;
